@@ -1,0 +1,70 @@
+PROJE ADI: AI-Powered Database Design & Normalization Assistant
+HAZIRLAYAN: Ali Aksakal
+TARİH: 22.12.2025
+
+========================================================================
+1. PROJE TANIMI VE AMACI
+========================================================================
+Bu proje, doğal dilde (Natural Language) verilen iş gereksinimlerini analiz ederek, 
+ilişkisel veritabanı şemaları oluşturan ve normalizasyon süreçlerini (0NF -> 3NF) 
+görselleştiren yapay zeka destekli bir web uygulamasıdır. 
+
+Amaç, veritabanı tasarımındaki analiz, modelleme ve SQL üretim süreçlerini 
+otomatize etmek ve normalizasyon mantığını görsel olarak sunmaktır.
+
+========================================================================
+2. DOSYA VE KLASÖR YAPISI
+========================================================================
+Proje, MVC (Model-View-Controller) mimarisine uygun olarak yapılandırılmıştır:
+
+[Dosyalar]
+- app.py: 
+  Projenin ana kontrolcüsüdür (Controller). Flask uygulamasını başlatır, 
+  OpenAI API ile iletişimi yönetir. Hata toleransı (Retry Mechanism), 
+  JSON temizleme (Sanitization) ve Transaction yönetimi (Rollback) 
+  kodları burada bulunur.
+
+- models.py: 
+  Veritabanı modellerini (Project, TableDef, ColumnDef, BusinessRule) içerir. 
+  SQLAlchemy ORM kullanılarak veritabanı tablolarının nesne tabanlı 
+  karşılıkları burada tanımlanmıştır.
+
+- requirements.txt: 
+  Projenin çalışması için gerekli olan Python kütüphanelerinin listesidir 
+  (Flask, OpenAI, SQLAlchemy vb.).
+
+[Klasörler]
+- templates/: 
+  Kullanıcı arayüzünü (Frontend) oluşturan HTML dosyalarını içerir. 
+  (index.html, project_detail.html vb.)
+
+- instance/: 
+  Flask framework standartlarına uygun olarak, SQLite veritabanı dosyasının 
+  (database.db) tutulduğu dizindir. Veri güvenliği ve kod-veri ayrımı 
+  için bu dizin kullanılmıştır.
+
+========================================================================
+3. KURULUM VE ÇALIŞTIRMA ADIMLARI
+========================================================================
+1. Gerekli kütüphaneleri yükleyiniz:
+   pip install -r requirements.txt
+
+2. API Anahtarı Yapılandırması:
+   'app.py' dosyası içerisindeki 'client = OpenAI(api_key=...)' satırına 
+   geçerli bir OpenAI API anahtarı girilmelidir.
+
+3. Uygulamayı başlatınız:
+   python app.py
+
+4. Tarayıcıdan erişiniz:
+   http://127.0.0.1:5000/
+
+========================================================================
+4. ÖNEMLİ NOTLAR
+========================================================================
+* Veritabanı (database.db) dosyası ilk çalıştırmada 'instance' klasörü 
+  içinde otomatik olarak oluşturulur.
+* Sistem, yapay zekadan gelen hatalı verileri (Malformed JSON) tolere etmek 
+  için özel "Retry" ve "Strict Type Casting" algoritmaları içerir.
+* ER Diyagramları Mermaid.js kütüphanesi kullanılarak anlık (real-time) 
+  olarak çizdirilmektedir.
